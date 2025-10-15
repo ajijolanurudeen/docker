@@ -1,0 +1,14 @@
+
+
+services:
+  api:
+    build: .
+    container_name: mongo-api
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - MONGO_URI=${MONGO_URI}
+    volumes:
+      - .:/usr/src/app
